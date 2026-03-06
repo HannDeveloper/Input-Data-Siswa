@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Daftar Siswa</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<h1>Input Data Siswa</h1><br><br>
+<input type="text" id="inputNama" placeholder="Nama">
+<input type="text" id="inputKelas" placeholder="Kelas">
+<input type="text" id="inputNilai" placeholder="Nilai">
+
+<button id="btnTambah" onclick="kliktombol()">Tambah</button>
+
+<h1>Daftar Siswa</h1>
+<table border="1" id="tabelSiswa">
+  <thead>
+    <tr>
+      <th>Nama</th>
+      <th>Kelas</th>
+      <th>Nilai</th>
+      <th>Grade</th>
+      <th>Aksi</th>
+    </tr>
+  </thead>
+  <tbody></tbody>
+</table>
+
+<script>
+  const daftarSiswa = [];
+
+  function kliktombol() {
+    let nama = document.getElementById('inputNama').value;
+    let kelas = document.getElementById('inputKelas').value;
+    let nilai = parseInt(document.getElementById('inputNilai').value);
+
+    daftarSiswa.push({ nama, kelas, nilai });
+    renderTabel();
+
+    document.getElementById('inputNama').value = "";
+    document.getElementById('inputKelas').value = "";
+    document.getElementById('inputNilai').value = "";
+  }
+
+  function hitungGrade(nilai) {
+    if (nilai >= 85) return "A";
+    else if (nilai >= 75) return "B";
+    else if (nilai >= 65) return "C";
+    else return "D";
+  }
+
+  function renderTabel() {
+    const tbody = document.querySelector('#tabelSiswa tbody');
+    tbody.innerHTML = "";
+
+    daftarSiswa.forEach((siswa, index) => {
+      let grade = hitungGrade(siswa.nilai);
+      let row = `
+        <tr>
+          <td>${siswa.nama}</td>
+          <td>${siswa.kelas}</td>
+          <td>${siswa.nilai}</td>
+          <td>${grade}</td>
+          <td>
+            <button class="btn-edit" onclick="editSiswa(${index})">Edit</button>
+            <button class="btn-hapus" onclick="hapusSiswa(${index})">Hapus</button>
+          </td>
+        </tr>
+      `;
+      tbody.innerHTML += row;
+    });
+  }
+
+  function editSiswa(index) {
+    let siswa = daftarSiswa[index];
+    let newNama = prompt("Edit nama:", siswa.nama);
+    let newKelas = prompt("Edit kelas:", siswa.kelas);
+    let newNilai = prompt("Edit nilai:", siswa.nilai);
+
+    if (newNama !== null) daftarSiswa[index].nama = newNama;
+    if (newKelas !== null) daftarSiswa[index].kelas = newKelas;
+    if (newNilai !== null) daftarSiswa[index].nilai = parseInt(newNilai);
+
+    renderTabel();
+  }
+
+  function hapusSiswa(index) {
+    daftarSiswa.splice(index, 1);
+    renderTabel();
+  }
+</script>
+</body>
+</html>
